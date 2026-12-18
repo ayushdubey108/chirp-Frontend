@@ -1,9 +1,9 @@
+
 import React, { useState } from "react";
 import RepeatIcon from "@mui/icons-material/Repeat";
 import { useNavigate } from "react-router-dom";
 import { Avatar, Button, Menu, MenuItem } from "@mui/material";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
 import FileUploadIcon from "@mui/icons-material/FileUpload";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import FavoriteIcon from "@mui/icons-material/Favorite";
@@ -12,14 +12,28 @@ import ReplyModal from "./ReplyModal";
 import { useDispatch } from "react-redux";
 import { createReTweet, likeTweet } from "../../Store/Twit/Action";
 
+// Custom chat icon (no MUI icon package required)
+const ChatBubbleOutlineIcon = (props) => (
+    <svg
+        viewBox="0 0 24 24"
+        width="1em"
+        height="1em"
+        fill="currentColor"
+        {...props}
+    >
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z" />
+    </svg>
+);
+
 const TweetCard = ({ item }) => {
     const navigate = useNavigate();
-    const [anchorEl, setAnchorEl] = React.useState(null);
+    const [anchorEl, setAnchorEl] = useState(null);
     const open = Boolean(anchorEl);
     const [openReplyModal, setOpenReplyModal] = useState(false);
+    const dispatch = useDispatch();
+
     const handleOpenReplyModal = () => setOpenReplyModal(true);
     const handleCloseReplyModal = () => setOpenReplyModal(false);
-    const dispatch = useDispatch();
 
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
@@ -46,31 +60,35 @@ const TweetCard = ({ item }) => {
 
     return (
         <React.Fragment>
-            {/* <div className='flex items-center font-semibold text-gray-700 py-2'>
-            <RepeatIcon/>
-            <p>You Retweet</p>
-        </div> */}
-
             <div className="flex space-x-5">
                 <Avatar
-                    onClick={() => navigate(`/profile/${item?.user.id}`)}
+                    onClick={() => navigate(`/profile/${item?.user?.id}`)}
                     className="cursor-pointer"
                     alt="username"
                     src="https://avatars.githubusercontent.com/u/155150015?v=4"
                 />
+
                 <div className="w-full">
                     <div className="flex justify-between items-center">
                         <div className="flex cursor-pointer items-center space-x-2">
-                            <span className="font-semibold">{item?.user?.fullName}</span>
+                            <span className="font-semibold">
+                                {item?.user?.fullName}
+                            </span>
+
                             <span className="text-gray-600">
-                @{item?.user?.fullName.split(" ").join("_").toLowerCase()} . 2m
-              </span>
+                                @{item?.user?.fullName
+                                ?.split(" ")
+                                .join("_")
+                                .toLowerCase()} . 2m
+                            </span>
+
                             <img
                                 className="ml-2 w-5 h-5"
                                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Twitter_Verified_Badge.svg/800px-Twitter_Verified_Badge.svg.png"
-                                alt=""
+                                alt="Verified"
                             />
                         </div>
+
                         <div>
                             <Button
                                 id="basic-button"
@@ -81,6 +99,7 @@ const TweetCard = ({ item }) => {
                             >
                                 <MoreHorizIcon />
                             </Button>
+
                             <Menu
                                 id="basic-menu"
                                 anchorEl={anchorEl}
@@ -90,23 +109,32 @@ const TweetCard = ({ item }) => {
                                     "aria-labelledby": "basic-button",
                                 }}
                             >
-                                <MenuItem onClick={handleDeleteTweet}>Delete</MenuItem>
-                                <MenuItem onClick={handleDeleteTweet}>Edit</MenuItem>
+                                <MenuItem onClick={handleDeleteTweet}>
+                                    Delete
+                                </MenuItem>
+                                <MenuItem onClick={handleClose}>
+                                    Edit
+                                </MenuItem>
                             </Menu>
                         </div>
                     </div>
+
                     <div className="mt-2">
                         <div
                             onClick={() => navigate(`/twit/${item?.id}`)}
                             className="cursor-pointer"
                         >
                             <p className="mb-2 p-0">{item?.content}</p>
-                            <img
-                                className="w-[28rem] border border-gray-400 p-5 rounded-md"
-                                src={item?.image}
-                                alt=""
-                            />
+
+                            {item?.image && (
+                                <img
+                                    className="w-[28rem] border border-gray-400 p-5 rounded-md"
+                                    src={item.image}
+                                    alt="Tweet"
+                                />
+                            )}
                         </div>
+
                         <div className="py-5 flex flex-wrap justify-between items-center">
                             <div className="space-x-3 items-center text-gray-600">
                                 <ChatBubbleOutlineIcon
@@ -115,9 +143,12 @@ const TweetCard = ({ item }) => {
                                 />
                                 <p>{item?.totalReplies}</p>
                             </div>
+
                             <div
                                 className={`${
-                                    item?.retwit ? "text-pink-600" : "text-gray-600"
+                                    item?.retwit
+                                        ? "text-pink-600"
+                                        : "text-gray-600"
                                 } space-x-3 flex items-center`}
                             >
                                 <RepeatIcon
@@ -129,7 +160,9 @@ const TweetCard = ({ item }) => {
 
                             <div
                                 className={`${
-                                    item?.liked ? "text-pink-600" : "text-gray-600"
+                                    item?.liked
+                                        ? "text-pink-600"
+                                        : "text-gray-600"
                                 } space-x-3 flex items-center`}
                             >
                                 {item?.liked ? (
@@ -145,6 +178,7 @@ const TweetCard = ({ item }) => {
                                 )}
                                 <p>{item?.totalLikes}</p>
                             </div>
+
                             <div className="space-x-3 items-center text-gray-600">
                                 <BarChartIcon
                                     className="cursor-pointer"
@@ -163,6 +197,7 @@ const TweetCard = ({ item }) => {
                     </div>
                 </div>
             </div>
+
             <section>
                 <ReplyModal
                     item={item}
