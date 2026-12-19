@@ -21,29 +21,16 @@ const Authentication = () => {
             {/* LEFT SIDE - IMAGE ase ham X ke img ko left side me krte hai*/}
             <div
                 className="hidden lg:block"
-                style={{
-                    width: "58%",
-                    height: "100vh",
-                    position: "relative",
-                    flexShrink: 0,
-                }}
+                style={{width: "58%", height: "100vh", position: "relative", flexShrink: 0,}}
             >
                 <img
                     src="https://abs.twimg.com/sticky/illustrations/lohp_en_1302x955.png"
                     alt="X background"
-                    style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                    }}
+                    style={{width: "100%", height: "100%", objectFit: "cover",}}
                 />
 
                 <div
-                    style={{
-                        position: "absolute",
-                        top: "26%",
-                        left: "19%",
-                    }}
+                    style={{position: "absolute", top: "26%", left: "19%",}}
                 >
                     <svg height="300" width="300" viewBox="0 0 24 24">
                         <path
