@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Button } from "@mui/material";
 import { GoogleLogin } from "@react-oauth/google";
@@ -6,7 +5,6 @@ import AuthModal from "./AuthModel";
 
 const Authentication = () => {
     const [openAuthModel, setOpenAuthModel] = useState(false);
-
     const handleOpenAuthModel = () => setOpenAuthModel(true);
     const handleCloseAuthModel = () => setOpenAuthModel(false);
 
@@ -20,7 +18,7 @@ const Authentication = () => {
                 overflow: "hidden",
             }}
         >
-            {/* LEFT SIDE - IMAGE */}
+            {/* LEFT SIDE - IMAGE ase ham X ke img ko left side me krte hai*/}
             <div
                 className="hidden lg:block"
                 style={{
